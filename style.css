@@ -1,0 +1,336 @@
+/* --- إعدادات أساسية وخطوط عصرية --- */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #007aff; /* أزرق عصري */
+    --light-grey: #f0f2f5;    /* خلفية هادئة */
+    --border-color: #e0e0e0; /* فواصل ناعمة */
+    --text-primary: #1c1c1e;   /* لون النص الأساسي */
+    --text-secondary: #8a8a8e; /* لون النص الثانوي */
+    --background-white: #ffffff;
+    --danger-color: #ff3b30;
+    --success-color: #34c759;
+}
+
+body {
+    font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--light-grey);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* البدء من الأعلى */
+    min-height: 100vh;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    margin: 0;
+}
+
+.container {
+    width: 95%;
+    max-width: 600px;
+    background: var(--background-white);
+    padding: 24px 28px;
+    border-radius: 16px; /* حواف مستديرة أكثر */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+/* --- شاشة الدخول --- */
+#auth-screen h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--light-grey);
+    font-size: 16px;
+    box-sizing: border-box; /* لضمان عدم خروج الحجم */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3; /* أغمق عند التمرير */
+}
+
+#signup-btn {
+    background-color: #34c759; /* لون أخضر للإنشاء */
+    margin-top: 8px;
+}
+#signup-btn:hover {
+    background-color: #2b9d47;
+}
+
+/* --- الشاشة الرئيسية --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 24px;
+}
+
+#logout-btn {
+    width: auto; /* حجم تلقائي */
+    background: none;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+#logout-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* --- شريط التنقل --- */
+.date-navigator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    user-select: none;
+}
+.date-navigator h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+.nav-btn {
+    font-size: 20px;
+    background: var(--light-grey);
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 50%; /* دائري */
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.nav-btn:hover {
+    background-color: var(--border-color);
+}
+.nav-btn.hidden {
+    visibility: hidden;
+}
+
+/* --- قائمة المهام --- */
+#tasks-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+    min-height: 100px; /* ارتفاع بسيط حتى لو كانت فارغة */
+}
+
+/* رسالة المهام الفارغة */
+.task-item-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px;
+    font-style: italic;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: var(--background-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    justify-content: space-between;
+    word-break: break-all;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.task-item:hover {
+    background-color: #fcfcfc;
+}
+
+.task-item span {
+    font-size: 16px;
+    color: var(--text-primary);
+    transition: color 0.2s;
+}
+
+/* تصميم المهمة المنجزة */
+.task-item.completed {
+    background-color: #f7f7f7;
+    border-color: #f0f0f0;
+}
+.task-item.completed span {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.task-item-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* تصميم مربع الاختيار */
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    margin-left: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--light-grey);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: grid;
+    place-content: center;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.task-checkbox::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    background-color: var(--primary-color);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.task-checkbox:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.task-checkbox:checked::before {
+    transform: scale(1);
+    background-color: white; /* العلامة باللون الأبيض */
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+
+/* زر الحذف (يظهر عند التمرير) */
+.delete-task-btn {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 10px;
+    opacity: 0; /* مخفي افتراضياً */
+    transition: opacity 0.2s;
+}
+.task-item:hover .delete-task-btn {
+    opacity: 0.7; /* يظهر عند تمرير الماوس */
+}
+.delete-task-btn:hover {
+    opacity: 1;
+}
+
+/* --- فورم الإضافة --- */
+.add-task-form {
+    display: flex;
+    margin-top: 10px;
+}
+.add-task-form input {
+    flex-grow: 1;
+    margin-bottom: 0;
+    border-radius: 10px;
+}
+.add-task-form button {
+    width: 50px;
+    margin-right: 10px;
+    font-size: 24px;
+    padding: 0;
+}
+
+/* --- شريط التقدم (Heatmap) --- */
+.heatmap-title {
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+
+#heatmap-container {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr); /* 13 أسبوع */
+    grid-auto-rows: 1fr;
+    gap: 4px;
+    padding: 5px;
+    direction: ltr;
+}
+
+.heatmap-square {
+    width: 100%;
+    padding-bottom: 100%; /* للحفاظ على نسبة 1:1 (مربع) */
+    background-color: #ebedf0;
+    border-radius: 4px;
+    position: relative;
+    transition: background-color 0.3s;
+}
+
+/* مستويات الألوان (مثل GitHub - تدرج أخضر) */
+.heatmap-square.level-0 { background-color: #ebedf0; } /* لا شيء */
+.heatmap-square.level-1 { background-color: #9be9a8; } /* قليل */
+.heatmap-square.level-2 { background-color: #40c463; } /* متوسط */
+.heatmap-square.level-3 { background-color: #30a14e; } /* كثير */
+.heatmap-square.level-4 { background-color: #216e39; } /* كثير جداً */
+
+/* الـ Tooltip الذي يظهر عند التمرير */
+.heatmap-square .tooltip {
+    visibility: hidden;
+    width: 150px;
+    background-color: #2b2b2b;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 6px 10px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -75px; /* (نصف العرض) */
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 12px;
+    pointer-events: none; /* لمنع الـ tooltip من اعتراض الماوس */
+}
+.heatmap-square:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير المهام اليومي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="auth-screen">
+            <h3>تسجيل الدخول / مستخدم جديد</h3>
+            <input type="email" id="email-input" placeholder="أدخل إيميلك..." />
+            <input type="password" id="password-input" placeholder="كلمة المرور..." />
+            <button id="login-btn">دخول</button>
+            <button id="signup-btn">إنشاء حساب</button>
+        </div>
+
+        <div id="main-screen" style="display: none;">
+            <div class="header">
+                <h3>المهام</h3>
+                <button id="logout-btn">تسجيل خروج</button>
+            </div>
+            
+            <div class="date-navigator">
+                <button id="next-day-btn" class="nav-btn">►</button>
+                <h2 id="current-date-display"></h2>
+                <button id="prev-day-btn" class="nav-btn">◄</button>
+            </div>
+
+            <ul id="tasks-list">
+                </ul>
+
+            <div class="add-task-form">
+                <input type="text" id="new-task-input" placeholder="مهمة جديدة لهذا اليوم..." />
+                <button id="add-task-btn">+</button>
+            </div>
+
+            <h4 class="heatmap-title">شريط التقدم (آخر 3 أشهر)</h4>
+            <div id="heatmap-container">
+                </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
